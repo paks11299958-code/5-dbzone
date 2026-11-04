@@ -61,14 +61,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: '금융 서비스',
     challenge: '핵심 RAC 클러스터에서 피크 타임 시 빈번한 서비스 지연 발생.',
     solution: 'Exadata 기반의 심층 SQL 튜닝 및 스토리지 입출력 최적화 수행.',
-    result: '가동률 99.999% 달성 및 쿼리 응답 시간 40% 단축.'
+    result: '가동률 향상 및 쿼리 응답 시간 단축.'
   },
   {
     client: '에코헬스 물류',
     industry: '의료/물류',
     challenge: '보안 취약점이 노출된 노후화된 11g 환경 운영 중.',
     solution: 'TDE 암호화가 적용된 OCI 기반 오라클 19c로의 무중단 마이그레이션.',
-    result: '보안 컴플라이언스 완벽 준수 및 총소유비용(TCO) 30% 절감.'
+    result: '보안 컴플라이언스 완벽 준수 및 총소유비용(TCO) 절감.'
   }
 ];
 

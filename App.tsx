@@ -107,13 +107,11 @@ const Technology: React.FC = () => (
   </section>
 );
 
-const emphasize = (text: string) => text.split(/(\d+(?:\.\d+)?%)/).map((part, i) => i % 2 ? <b key={i}>{part}</b> : part);
-
 const CaseStudies: React.FC = () => (
   <section className="sec case" id="case-studies">
     <div className="c">
       <div className="eye">Proven Results</div>
-      <h2>숫자와 결과로 증명합니다</h2>
+      <h2>결과로 증명합니다</h2>
       <div className="cgrid">
         {CASE_STUDIES.map((cs) => (
           <article className="cs" key={cs.client}>
@@ -121,7 +119,7 @@ const CaseStudies: React.FC = () => (
             <h3>{cs.client}</h3>
             <h4>Business Challenge</h4><p>{cs.challenge}</p>
             <h4>DBZone Solution &amp; Result</h4><p>{cs.solution}</p>
-            <div className="res">{emphasize(cs.result)}</div>
+            <div className="res">{cs.result}</div>
           </article>
         ))}
       </div>
