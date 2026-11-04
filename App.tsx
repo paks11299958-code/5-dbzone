@@ -1,186 +1,128 @@
-import React, { useState } from 'react';
-import { SERVICES, TECH_STACK, CASE_STUDIES } from './constants';
+import React, { useEffect, useState } from 'react';
+import { SERVICES, TECH_STACK, CASE_STUDIES, SLOGANS } from './constants';
 import * as Icons from './components/Icons';
+import InstallShortcut from './components/InstallShortcut';
 
-const BellIcon: React.FC<{ size?: number; className?: string }> = ({ size = 18, className = '' }) => (
-  <svg className={className} width={size} height={size} viewBox="0 0 24 24"
-    fill="#ef4444" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+const ChatIcon: React.FC = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+    <path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
   </svg>
 );
 
-const CheckIcon: React.FC = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <polyline points="20 6 9 17 4 12"/>
-  </svg>
+const AiButton: React.FC<{ onOpenAi: () => void; small?: boolean }> = ({ onOpenAi, small }) => (
+  <button type="button" onClick={onOpenAi} className={`btn ai${small ? ' small' : ''}`}><ChatIcon />AI 상담</button>
 );
 
-const Nav: React.FC<{ onOpenAi: () => void }> = ({ onOpenAi }) => {
-  const items = [
-    { label: '주요 서비스', href: '#services' },
-    { label: '기술 역량',   href: '#technology' },
-    { label: '성공 사례',   href: '#case-studies' },
-    { label: 'AI 상담',    href: '#', ai: true },
-  ];
-  return (
-    <nav className="dbz-nav">
-      <div className="dbz-container dbz-nav-inner">
-        <a href="#" className="dbz-logo">
-          <div className="dbz-logo-tile">DB</div>
-          <span className="dbz-logo-word">ZONE</span>
-        </a>
-        <div className="dbz-nav-links">
-          {items.map((it) => (
-            <a key={it.label} href={it.href}
-               onClick={it.ai ? (e) => { e.preventDefault(); onOpenAi(); } : undefined}
-               className="dbz-nav-link">
-              <span className="dbz-nav-link-text">
-                {it.ai && <BellIcon size={16} className="dbz-bell-bounce" />}
-                {it.label}
-              </span>
-              <span className="dbz-nav-underline" />
-            </a>
-          ))}
-        </div>
-        <button onClick={onOpenAi} className="dbz-nav-mobile-cta">
-          <BellIcon size={16} className="dbz-bell-bounce" /> AI 상담
-        </button>
+const Logo: React.FC = () => <a className="logo" href="#"><span className="tile">DB</span>ZONE</a>;
+const links = [['#services', '주요 서비스'], ['#technology', '기술 역량'], ['#case-studies', '성공 사례']];
+
+const Nav: React.FC<{ onOpenAi: () => void }> = ({ onOpenAi }) => (
+  <nav className="nav">
+    <div className="c">
+      <Logo />
+      <div className="links">
+        {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+        <AiButton onOpenAi={onOpenAi} small />
       </div>
-    </nav>
+    </div>
+    <div className="mnav">{links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}</div>
+  </nav>
+);
+
+const Hero: React.FC<{ onOpenAi: () => void }> = ({ onOpenAi }) => {
+  const [before, after] = SLOGANS[1].split(', ');
+  const main = '오라클 지원';
+  const [lead] = before.split(main);
+  return (
+    <header className="hero">
+      <div className="c">
+        <div>
+          <div className="pill">{SLOGANS[0]}</div>
+          <h1>{lead}<b>{main}</b>,<br />{after}</h1>
+          <p className="lede">20년 업력의 오라클 전문성과 차세대 AI 기술의 결합.<br />DBZone은 귀사의 비즈니스 핵심인 데이터를 가장 안전하고 지능적으로 관리합니다.</p>
+          <div className="acts"><AiButton onOpenAi={onOpenAi} /><a className="btn ghost" href="#services">서비스 보기</a></div>
+        </div>
+        <img src="/hero.webp" alt="" width={1400} height={933} />
+      </div>
+    </header>
   );
 };
 
-const Hero: React.FC<{ onOpenAi: () => void }> = ({ onOpenAi }) => (
-  <header className="dbz-hero">
-    <div className="dbz-hero-bg" aria-hidden="true">
-      <div className="dbz-hero-img" />
-      <div className="dbz-hero-fade" />
-    </div>
-    <div className="dbz-container dbz-hero-inner">
-      <div className="dbz-hero-copy">
-        <div className="dbz-pill">Data. Intelligence. Future.</div>
-        <h1 className="dbz-h1">
-          DB <span className="dbz-accent">Innovation</span><br />
-          Beyond Managed<br />
-          Services.
-        </h1>
-        <p className="dbz-lede">
-          20년 업력의 오라클 전문성과 차세대 AI 기술의 결합.<br />
-          DBZone은 귀사의 비즈니스 핵심인 데이터를 가장 안전하고 지능적으로 관리합니다.
-        </p>
-        <div className="dbz-cta-row">
-          <button onClick={onOpenAi} className="dbz-btn dbz-btn-dark">
-            <BellIcon size={18} className="dbz-bell-bounce" /> AI 상담
-          </button>
-          <a href="#services" className="dbz-btn dbz-btn-glass">서비스 보기</a>
+// 컴퓨터는 세부 항목을 펼치고, 휴대폰은 접어 둔다.
+const useWide = () => {
+  const [wide, setWide] = useState(() => window.matchMedia('(min-width:901px)').matches);
+  useEffect(() => {
+    const media = window.matchMedia('(min-width:901px)');
+    const change = () => setWide(media.matches);
+    media.addEventListener('change', change);
+    return () => media.removeEventListener('change', change);
+  }, []);
+  return wide;
+};
+
+const Services: React.FC = () => {
+  const wide = useWide();
+  return (
+    <section className="sec" id="services">
+      <div className="c">
+        <div className="eye">Our Expertise</div>
+        <h2>지능형 데이터 매니지먼트의 4대 핵심 가치</h2>
+        <p className="sub">전통적인 DB 기술력부터 미래형 AI 솔루션까지<br />귀사의 비즈니스 안정을 위한 통합 서비스를 제공합니다.</p>
+        <div className="cards">
+          {SERVICES.map((s) => {
+            const Icon = (Icons as any)[s.icon] || Icons.Database;
+            return (
+              <article className="card" key={s.id}>
+                <span className="ic"><Icon /></span>
+                <h3>{s.title}</h3>
+                <p>{s.description}</p>
+                <details open={wide} key={String(wide)}>
+                  <summary>자세히 보기</summary>
+                  <ul>
+                    {s.features.map((f) => {
+                      const at = f.indexOf(':');
+                      return <li key={f}><b>{f.slice(0, at + 1)}</b> <span>{f.slice(at + 2)}</span></li>;
+                    })}
+                  </ul>
+                </details>
+              </article>
+            );
+          })}
         </div>
       </div>
-    </div>
-  </header>
-);
-
-const Services: React.FC = () => (
-  <section id="services" className="dbz-section dbz-section-white">
-    <div className="dbz-container">
-      <div className="dbz-section-head">
-        <div className="dbz-eyebrow">Our Expertise</div>
-        <h2 className="dbz-h2">지능형 데이터 매니지먼트의 4대 핵심 가치</h2>
-        <p className="dbz-section-lede">
-          전통적인 DB 기술력부터 미래형 AI 솔루션까지<br />
-          귀사의 비즈니스 안정을 위한 통합 서비스를 제공합니다.
-        </p>
-      </div>
-      <div className="dbz-grid-2">
-        {SERVICES.map((s, i) => {
-          const IconComp = (Icons as any)[s.icon] || Icons.Database;
-          return (
-            <div key={s.id} className="dbz-card-service">
-              <div className="dbz-card-service-head">
-                <div className="dbz-icon-tile"><IconComp /></div>
-                <span className="dbz-numeral">0{i + 1}</span>
-              </div>
-              <h4 className="dbz-card-service-title">{s.title}</h4>
-              <p className="dbz-card-service-desc">{s.description}</p>
-              <ul className="dbz-feature-list">
-                {s.features.map((f, j) => (
-                  <li key={j}>
-                    <span className="dbz-check"><CheckIcon /></span>
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 const Technology: React.FC = () => (
-  <section id="technology" className="dbz-section dbz-section-dark">
-    <div className="dbz-container dbz-tech-grid">
-      <div>
-        <div className="dbz-eyebrow dbz-eyebrow-onDark">Technical Strength</div>
-        <h3 className="dbz-h2 dbz-onDark">독보적인 기술 스택.</h3>
-        <p className="dbz-section-lede dbz-onDarkMuted">
-          RAC, Data Guard, Exadata 최적화 등 오라클 하이엔드 아키텍처를 완벽하게 제어합니다.
-        </p>
-        <div className="dbz-tech-tiles">
-          {TECH_STACK.map((t) => (
-            <div key={t.name} className="dbz-tech-tile">
-              <div className="dbz-tech-tile-cat">{t.category}</div>
-              <div className="dbz-tech-tile-name">{t.name}</div>
-              <div className="dbz-tech-tile-desc">{t.description}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="dbz-terminal">
-        <div className="dbz-terminal-dots">
-          <span className="dot-r" /><span className="dot-y" /><span className="dot-g" />
-        </div>
-        <div className="dbz-terminal-body">
-          <p className="t-muted">$ dbzone --analyze-performance</p>
-          <p className="t-blue">SQL&gt; CONNECT / AS SYSDBA</p>
-          <p className="t-ink">Connected to: Oracle 19c EE</p>
-          <p className="t-green">STATUS: OPEN (RAC ENABLED)</p>
-          <p className="t-blue">SQL&gt; EXEC dbzone_ai.predict();</p>
-          <p className="t-green">&gt;&gt; Health Index 99%</p>
-        </div>
+  <section className="sec tech" id="technology">
+    <div className="c">
+      <div className="eye">Technical Strength</div>
+      <h2>독보적인 기술 스택.</h2>
+      <p className="sub">RAC, Data Guard, Exadata 최적화 등 오라클 하이엔드 아키텍처를 완벽하게 제어합니다.</p>
+      <div className="tgrid">
+        {TECH_STACK.map((t) => <div className="t" key={t.name}><small>{t.category}</small><h3>{t.name}</h3><p>{t.description}</p></div>)}
       </div>
     </div>
   </section>
 );
 
-const CaseStudies: React.FC<{ onOpenAi: () => void }> = ({ onOpenAi }) => (
-  <section id="case-studies" className="dbz-section dbz-section-soft">
-    <div className="dbz-container">
-      <div className="dbz-section-head-row">
-        <div>
-          <div className="dbz-eyebrow">Proven Results</div>
-          <h3 className="dbz-h2">숫자와 결과로 증명합니다</h3>
-        </div>
-        <button onClick={onOpenAi} className="dbz-linkbtn">
-          <BellIcon size={16} className="dbz-bell-bounce" /> AI 상담
-        </button>
-      </div>
-      <div className="dbz-grid-2">
-        {CASE_STUDIES.map((c, i) => (
-          <div key={i} className="dbz-card-case">
-            <div className="dbz-case-industry">{c.industry}</div>
-            <h4 className="dbz-case-client">{c.client}</h4>
-            <div>
-              <div className="dbz-case-label">Business Challenge</div>
-              <p className="dbz-case-body">{c.challenge}</p>
-            </div>
-            <div className="dbz-case-result-wrap">
-              <div className="dbz-case-label dbz-case-label-blue">DBZone Solution &amp; Result</div>
-              <p className="dbz-case-result">{c.result}</p>
-            </div>
-          </div>
+const emphasize = (text: string) => text.split(/(\d+(?:\.\d+)?%)/).map((part, i) => i % 2 ? <b key={i}>{part}</b> : part);
+
+const CaseStudies: React.FC = () => (
+  <section className="sec case" id="case-studies">
+    <div className="c">
+      <div className="eye">Proven Results</div>
+      <h2>숫자와 결과로 증명합니다</h2>
+      <div className="cgrid">
+        {CASE_STUDIES.map((cs) => (
+          <article className="cs" key={cs.client}>
+            <small>{cs.industry}</small>
+            <h3>{cs.client}</h3>
+            <h4>Business Challenge</h4><p>{cs.challenge}</p>
+            <h4>DBZone Solution &amp; Result</h4><p>{cs.solution}</p>
+            <div className="res">{emphasize(cs.result)}</div>
+          </article>
         ))}
       </div>
     </div>
@@ -188,38 +130,20 @@ const CaseStudies: React.FC<{ onOpenAi: () => void }> = ({ onOpenAi }) => (
 );
 
 const Contact: React.FC<{ onOpenAi: () => void }> = ({ onOpenAi }) => (
-  <section id="contact" className="dbz-section-narrow">
-    <div className="dbz-container">
-      <div className="dbz-contact-block">
-        <div className="dbz-contact-bg" />
-        <div className="dbz-contact-inner">
-          <h3 className="dbz-h2 dbz-onDark">전문 엔지니어 상담</h3>
-          <p className="dbz-section-lede dbz-onDarkMuted">
-            귀사의 데이터베이스 환경을 정밀하게 분석하여 성능 향상 전략을 제안해 드립니다.
-          </p>
-          <button onClick={onOpenAi} className="dbz-btn dbz-btn-primary dbz-btn-lg">
-            <BellIcon size={22} className="dbz-bell-bounce" /> AI 상담
-          </button>
-        </div>
-      </div>
+  <section className="cta" id="contact">
+    <div className="c">
+      <h2>전문 엔지니어 상담</h2>
+      <p>귀사의 데이터베이스 환경을 정밀하게 분석하여 성능 향상 전략을 제안해 드립니다.</p>
+      <AiButton onOpenAi={onOpenAi} />
     </div>
   </section>
 );
 
 const Footer: React.FC = () => (
-  <footer className="dbz-footer">
-    <div className="dbz-container dbz-footer-inner">
-      <a href="#" className="dbz-logo">
-        <div className="dbz-logo-tile dbz-logo-tile-dark">DB</div>
-        <span className="dbz-logo-word dbz-footer-zone">Zone</span>
-      </a>
-      <div className="dbz-footer-text">
-        <p className="dbz-footer-company">DBZone Managed Services Inc.</p>
-        <p>본사: 충청북도 청주시 흥덕구 오송</p>
-        <div className="dbz-footer-legal">
-          <p>&copy; 2024 DBZone. Data. Intelligence. Future. All Rights Reserved.</p>
-        </div>
-      </div>
+  <footer>
+    <div className="c">
+      <div><Logo /><InstallShortcut /></div>
+      <div><b>DBZone Managed Services Inc.</b><br />본사: 충청북도 청주시 흥덕구 오송<br />&copy; 2024 DBZone. Data. Intelligence. Future. All Rights Reserved.</div>
     </div>
   </footer>
 );
@@ -238,7 +162,7 @@ const FloatingChat: React.FC<{ onOpenAi: () => void }> = ({ onOpenAi }) => {
         </div>
       )}
       <button onClick={onOpenAi} className="dbz-float-btn">
-        <BellIcon size={18} className="dbz-bell-bounce" />
+        <ChatIcon />
         <span>스마트 알리미</span>
         <span className="dbz-float-dot dbz-float-dot-ping" />
         <span className="dbz-float-dot" />
@@ -281,7 +205,7 @@ const App: React.FC = () => {
       <Hero onOpenAi={openAi} />
       <Services />
       <Technology />
-      <CaseStudies onOpenAi={openAi} />
+      <CaseStudies />
       <Contact onOpenAi={openAi} />
       <Footer />
       <FloatingChat onOpenAi={openAi} />
