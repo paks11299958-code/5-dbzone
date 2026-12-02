@@ -4,9 +4,9 @@ const $=s=>document.querySelector(s),svg=$('#world'),viewport=$('#viewport'),sta
 const state={pos:{...nodes.garden},edge:['garden','garden'],view:'all',moving:false,steps:[],segment:null,target:null,selected:null},labels=[];let last=0,clock=0,frame='f_front1';
 const assets=window.SCENE_ASSETS||{},spritePath=n=>assets[n]||`/campus/${n}.webp`;
 function svgEl(tag,attrs){const e=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,v);return e;}
-function draw(){ $('#avatar').setAttribute('transform',`translate(${state.pos.x} ${state.pos.y})`);$('#stop').disabled=!state.moving;$('#stop').textContent='걷기 멈추기';$('#stop').hidden=!state.moving;svg.dataset.moving=String(state.moving); }
+function draw(){ const scale=svg.clientWidth/svg.viewBox.baseVal.width,avatarScale=state.view==='all'?1:Math.min(1,.85/scale);$('#avatar').setAttribute('transform',`translate(${state.pos.x} ${state.pos.y}) scale(${avatarScale})`);$('#stop').disabled=!state.moving;$('#stop').textContent='걷기 멈추기';$('#stop').hidden=!state.moving;svg.dataset.moving=String(state.moving); }
 function centerPlayer(){const x=(state.pos.x-(state.view==='all'?0:50))/(state.view==='all'?1536:1450)*svg.clientWidth;viewport.scrollLeft=Math.max(0,x-viewport.clientWidth/2);updatePan();}
-function setView(view,center=true){state.view=String(view);const boxes={all:'0 0 1536 1024',1:'50 585 1450 215',2:'50 388 1450 198',3:'50 155 1450 230'};svg.setAttribute('viewBox',boxes[state.view]);document.querySelectorAll('[data-floor]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.floor===state.view)));labels.forEach(({room,el})=>el.style.display=state.view==='all'||state.view===String(room.floor)?'':'none');document.querySelector('[data-floor=all]').textContent=matchMedia('(max-width:800px)').matches?'모든 층':'사옥 전체';$('#viewTitle').textContent=state.view==='all'?'방 이름을 누르면 ‘나’ 캐릭터가 걸어가요.':`${state.view}층 · ${['안내와 운영','기술 개발','대표실과 정원'][Number(state.view)-1]}`;if(center)requestAnimationFrame(centerPlayer);requestAnimationFrame(updatePan);draw();}
+function setView(view,center=true){state.view=String(view);const boxes={all:'0 0 1536 1024',1:'50 585 1450 215',2:'50 388 1450 198',3:'50 155 1450 230'};svg.setAttribute('viewBox',boxes[state.view]);svg.dataset.view=state.view;svg.style.setProperty('--floor-ratio',svg.viewBox.baseVal.width/svg.viewBox.baseVal.height);document.querySelectorAll('[data-floor]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.floor===state.view)));labels.forEach(({room,el})=>el.style.display=state.view==='all'||state.view===String(room.floor)?'':'none');document.querySelector('[data-floor=all]').textContent=matchMedia('(max-width:800px)').matches?'모든 층':'사옥 전체';$('#viewTitle').textContent=state.view==='all'?'방 이름을 누르면 ‘나’ 캐릭터가 걸어가요.':`${state.view}층 · ${['안내와 운영','기술 개발','대표실과 정원'][Number(state.view)-1]}`;if(center)requestAnimationFrame(centerPlayer);requestAnimationFrame(updatePan);draw();}
 function stop(message=true){state.steps=[];state.segment=null;state.moving=false;state.target=null;frame='f_front1';$('#sprite').setAttribute('href',spritePath('f_front1'));draw();if(message)status.textContent='현재 위치에 멈췄어요. 다음 공간을 골라주세요.';}
 function selection(id){state.selected=id;document.querySelectorAll('[data-room]').forEach(b=>{const selected=b.dataset.room===id;b.setAttribute('aria-pressed',String(selected));b.classList.toggle('selected',selected);});}
 function go(target,name,view=null,room=null){const steps=routeFrom(state.pos,state.edge,target);stop(false);$('#info').hidden=true;selection(room?.id||null);state.target={target,name,view,room};state.steps=steps;state.moving=true;if(state.view!=='all'&&(String(nodes[target].floor)!==state.view||state.pos.floor!==nodes[target].floor))setView('all',false);status.textContent=steps.some(step=>step.edge.some(id=>/^s\d/.test(id)))?`${name}(으)로 계단을 따라 이동하고 있어요.`:`${name}(으)로 걸어가고 있어요.`;draw();if(reduce.matches){state.pos={...nodes[target]};state.edge=[target,target];finish();}}
@@ -22,18 +22,18 @@ window.__scene={snapshot:()=>({pos:{...state.pos},edge:[...state.edge],view:stat
 
 function updatePan(){
  const max=viewport.scrollWidth-viewport.clientWidth,small=matchMedia('(max-width:800px)').matches;
- $('#panControls').hidden=!small||max<1;
+ $('#panControls').hidden=max<1;
  $('#panRange').value=max>0?String(viewport.scrollLeft/max*100):'0';
  $('#panLeft').disabled=viewport.scrollLeft<2;$('#panRight').disabled=viewport.scrollLeft>max-2;
- const box=svg.viewBox.baseVal,scale=svg.clientWidth/box.width;
+ const box=svg.viewBox.baseVal,scale=svg.clientWidth/box.width,labelScale=state.view==='all'?1:Math.min(1,(small ? 0.55 : 0.9)/scale);draw();
  document.querySelectorAll('[data-marker]').forEach(el=>{const f=Number(el.dataset.marker);el.hidden=!small||(state.view!=='all'&&state.view!==String(f));el.style.top=((halls[f]-box.y)*scale-32)+'px';});
  const rows={1:[],2:[],3:[]};
- labels.forEach(item=>{const {room,el,width}=item,center=(room.x-box.x)*scale-viewport.scrollLeft;el.setAttribute('transform',`translate(${room.x} ${room.labelY})`);const clipped=small&&(center<0||center>viewport.clientWidth);el.style.visibility=clipped?'hidden':'';el.setAttribute('tabindex',clipped?'-1':'0');if(small&&!clipped&&(state.view==='all'||state.view===String(room.floor)))rows[room.floor].push({...item,w:width*scale,left:Math.max(8,Math.min(center-width*scale/2,viewport.clientWidth-8-width*scale))});});
+ labels.forEach(item=>{const {room,el,width}=item,center=(room.x-box.x)*scale-viewport.scrollLeft;el.setAttribute('transform',`translate(${room.x} ${room.labelY}) scale(${labelScale})`);const clipped=center<0||center>viewport.clientWidth;el.style.visibility=clipped?'hidden':'';el.setAttribute('tabindex',clipped?'-1':'0');if(small&&!clipped&&(state.view==='all'||state.view===String(room.floor)))rows[room.floor].push({...item,w:width*scale*labelScale,left:Math.max(8,Math.min(center-width*scale*labelScale/2,viewport.clientWidth-8-width*scale*labelScale))});});
  for(const row of Object.values(rows)){
    row.sort((a,b)=>a.room.x-b.room.x);
    for(let i=1;i<row.length;i++)row[i].left=Math.max(row[i].left,row[i-1].left+row[i-1].w+6);
    for(let i=row.length-1;i>=0;i--)row[i].left=Math.min(row[i].left,i===row.length-1?viewport.clientWidth-8-row[i].w:row[i+1].left-6-row[i].w);
-   row.forEach(item=>{const x=box.x+(item.left+item.w/2+viewport.scrollLeft)/scale;item.el.setAttribute('transform',`translate(${x} ${item.room.labelY})`);});
+   row.forEach(item=>{const x=box.x+(item.left+item.w/2+viewport.scrollLeft)/scale;item.el.setAttribute('transform',`translate(${x} ${item.room.labelY}) scale(${labelScale})`);});
  }
 }
 viewport.addEventListener('scroll',updatePan,{passive:true});

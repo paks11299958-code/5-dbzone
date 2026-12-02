@@ -1,6 +1,6 @@
 {
-  "version": "campus-v5-clean-20261202",
+  "version": "campus-v6-floor-20261202",
   "prototype_sha256": "920c08488b442f305e39c0782d01a8d9a153f932ff1a0fb9491d4207357f8d85",
   "scene_sha256": "ef5ce7dd04a2ff2cd2e550ef73e0012de70e9d4b9806e3bc656ade921e1cd7d3",
-  "change": "하단 부서 목록과 반복 설명 제거"
+  "change": "층 선택 후 화면 높이에 맞춰 확대하고 좌우 탐색 유지"
 }
