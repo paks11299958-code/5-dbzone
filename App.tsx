@@ -14,7 +14,7 @@ const AiButton: React.FC<{ onOpenAi: () => void; small?: boolean }> = ({ onOpenA
 );
 
 const Logo: React.FC = () => <a className="logo" href="#"><span className="tile">DB</span>ZONE</a>;
-const links = [['#services', '주요 서비스'], ['#technology', '기술 역량'], ['#case-studies', '성공 사례']];
+const links = [['/', '사옥 둘러보기'], ['#services', '주요 서비스'], ['#technology', '기술 역량'], ['#case-studies', '성공 사례']];
 
 const Nav: React.FC<{ onOpenAi: () => void }> = ({ onOpenAi }) => (
   <nav className="nav">
