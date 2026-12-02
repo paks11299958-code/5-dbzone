@@ -1,8 +1,8 @@
 {
-  "version": "campus-v8-office-20261202",
+  "version": "campus-v9-fit-20261202",
   "prototype_sha256": "920c08488b442f305e39c0782d01a8d9a153f932ff1a0fb9491d4207357f8d85",
   "scene_sha256": "ef5ce7dd04a2ff2cd2e550ef73e0012de70e9d4b9806e3bc656ade921e1cd7d3",
-  "change": "연결된 사무실 원화와 보행·계단·기존 안내 상담 통합",
+  "change": "낮은 화면에서 층 전체 표시 및 휴대전화 가로 조작 배치 보완",
   "office_images": {
     "1": "1432ff2022291b271d06ef334a355ecde1f58319a5e87b0f977b344e4db9e26e",
     "2": "5b3c2858c7f12321b85993dfda6bb25126a0f8dd1b8046433016fd8e13777308",
