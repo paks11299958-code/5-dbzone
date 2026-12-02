@@ -1,8 +1,8 @@
 {
-  "version": "campus-v10-intro-20261202",
+  "version": "campus-v11-floor-intro-20261202",
   "prototype_sha256": "920c08488b442f305e39c0782d01a8d9a153f932ff1a0fb9491d4207357f8d85",
   "scene_sha256": "ef5ce7dd04a2ff2cd2e550ef73e0012de70e9d4b9806e3bc656ade921e1cd7d3",
-  "change": "사옥 아래 간략한 회사 소개와 주요 사업 안내 추가",
+  "change": "1층 물류·쇼핑몰, 2층 인공지능·서버, 3층 회사 소개로 구분",
   "office_images": {
     "1": "1432ff2022291b271d06ef334a355ecde1f58319a5e87b0f977b344e4db9e26e",
     "2": "5b3c2858c7f12321b85993dfda6bb25126a0f8dd1b8046433016fd8e13777308",

@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>디비존 · 함께 걷는 사옥</title><link rel="stylesheet" href="/campus/style.css"><meta name="description" content="디비존 사옥을 둘러보고 안내에서 인공지능 상담을 시작하세요. 오라클 기술 지원, 서버 관리와 인공지능 개발 서비스를 소개합니다."><meta name="dbzone-release" content="campus-v10-intro-20261202"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#2458ab"></head><body>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>디비존 · 함께 걷는 사옥</title><link rel="stylesheet" href="/campus/style.css"><meta name="description" content="디비존 사옥을 둘러보고 안내에서 인공지능 상담을 시작하세요. 오라클 기술 지원, 서버 관리와 인공지능 개발 서비스를 소개합니다."><meta name="dbzone-release" content="campus-v11-floor-intro-20261202"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#2458ab"></head><body>
 <header><a class="brand" href="/">함께 걷는 디비존</a><a href="/company.html">회사 소개·서비스</a></header>
 <nav aria-label="둘러볼 층"><button data-floor="0" aria-pressed="false">사옥 전체</button><button data-floor="1" aria-pressed="true">1층</button><button data-floor="2" aria-pressed="false">2층</button><button data-floor="3" aria-pressed="false">3층</button></nav>
 <main><div class="floor-heading"><h1><b id="floorNumber">1층</b><span id="floorName">안내와 운영</span></h1><button id="receptionShortcut">안내 · 상담</button></div>
@@ -7,11 +7,23 @@
 <button id="stairs" class="stairs-button" aria-expanded="false" aria-controls="stairsMenu">계단</button><div id="stairsMenu" hidden><button id="stairsUp"></button><button id="stairsDown"></button></div>
 <div id="visitor" aria-hidden="true"><span id="visitorBadge">나</span><img id="sprite" src="/campus/f_front1.webp" alt=""></div>
 <div id="imageError" hidden><p>장면을 불러오지 못했어요.</p><button id="retryImage">다시 불러오기</button></div></div>
-<section class="company-intro" aria-labelledby="companyIntroTitle">
-<div class="intro-top"><span>디비존 소개</span><a href="/company.html">자세히 보기 <span aria-hidden="true">↗</span></a></div>
-<h2 id="companyIntroTitle">안정적인 기술로,<br>비즈니스의 내일을 함께합니다.</h2>
-<p>오라클·서버 관리와 인공지능 개발부터<br class="intro-break"> 쇼핑몰 운영·유통 지원까지, 디비존이 함께합니다.</p>
-<ul aria-label="주요 사업"><li>오라클·서버 관리</li><li>인공지능 개발</li><li>쇼핑몰·유통</li></ul>
+<section class="company-intro" data-intro-floor="1" aria-labelledby="companyIntroTitle1">
+<div class="intro-top"><span>1층 · 물류와 쇼핑몰</span><a href="/company.html">회사 소개 보기 <span aria-hidden="true">↗</span></a></div>
+<h2 id="companyIntroTitle1">상품 준비부터 배송까지,<br>쇼핑몰 운영을 함께합니다.</h2>
+<p>상품 촬영과 쇼핑몰 운영부터<br class="intro-break"> 포장·배송 준비와 유통 지원까지 연결합니다.</p>
+<ul aria-label="주요 내용"><li>쇼핑몰 운영</li><li>상품 촬영</li><li>물류·유통 지원</li></ul>
+</section>
+<section class="company-intro" data-intro-floor="2" aria-labelledby="companyIntroTitle2">
+<div class="intro-top"><span>2층 · 인공지능과 서버</span><a href="/company.html">회사 소개 보기 <span aria-hidden="true">↗</span></a></div>
+<h2 id="companyIntroTitle2">안정적인 서버 운영에,<br>인공지능 기술을 더합니다.</h2>
+<p>서버와 오라클 데이터베이스를 관리하고,<br class="intro-break"> 업무에 필요한 인공지능 서비스를 개발합니다.</p>
+<ul aria-label="주요 내용"><li>인공지능 개발</li><li>서버 관리</li><li>오라클 기술 지원</li></ul>
+</section>
+<section class="company-intro" data-intro-floor="0 3" aria-labelledby="companyIntroTitle3">
+<div class="intro-top"><span>디비존 소개</span><a href="/company.html">회사 소개 보기 <span aria-hidden="true">↗</span></a></div>
+<h2 id="companyIntroTitle3">기술과 운영을 연결하는<br>당신의 비즈니스 파트너.</h2>
+<p>디비존은 인공지능·서버 기술과<br class="intro-break"> 쇼핑몰·유통 운영을 함께하는 기업입니다.</p>
+<ul aria-label="주요 내용"><li>기술과 운영</li><li>함께하는 성장</li><li>디비존</li></ul>
 </section>
 <p id="status" class="sr" role="status" aria-live="polite">1층 입구입니다.</p>
 <section id="info" hidden aria-labelledby="infoTitle"><button id="closeInfo" aria-label="공간 설명 닫기">×</button><small id="infoFloor"></small><h2 id="infoTitle"></h2><p id="infoText"></p><button id="startConsult" hidden>인공지능 상담 시작</button></section>
