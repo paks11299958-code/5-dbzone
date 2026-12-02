@@ -1,12 +1,35 @@
+import {createFloorLayout,floorPosition,paintFloor} from './floor-layout.mjs';
 import {setupConsultation} from './consult.mjs';
 import {nodes,edges,rooms,halls,routeFrom,distance} from './paths.mjs';
 const $=s=>document.querySelector(s),svg=$('#world'),viewport=$('#viewport'),status=$('#status'),ns='http://www.w3.org/2000/svg',reduce=matchMedia('(prefers-reduced-motion:reduce)');
-const state={pos:{...nodes.garden},edge:['garden','garden'],view:'all',moving:false,steps:[],segment:null,target:null,selected:null},labels=[];let last=0,clock=0,frame='f_front1';
+const state={pos:{...nodes.garden},edge:['garden','garden'],view:'all',moving:false,steps:[],segment:null,target:null,selected:null},labels=[];let last=0,clock=0,frame='f_front1',floorLayout=null;
+const floorScene=svgEl('g',{id:'floorScene'});svg.insertBefore(floorScene,$('#destinations'));
 const assets=window.SCENE_ASSETS||{},spritePath=n=>assets[n]||`/campus/${n}.webp`;
 function svgEl(tag,attrs){const e=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,v);return e;}
-function draw(){ const scale=svg.clientWidth/svg.viewBox.baseVal.width,avatarScale=state.view==='all'?1:Math.min(1,.85/scale);$('#avatar').setAttribute('transform',`translate(${state.pos.x} ${state.pos.y}) scale(${avatarScale})`);$('#stop').disabled=!state.moving;$('#stop').textContent='걷기 멈추기';$('#stop').hidden=!state.moving;svg.dataset.moving=String(state.moving); }
-function centerPlayer(){const x=(state.pos.x-(state.view==='all'?0:50))/(state.view==='all'?1536:1450)*svg.clientWidth;viewport.scrollLeft=Math.max(0,x-viewport.clientWidth/2);updatePan();}
-function setView(view,center=true){state.view=String(view);const boxes={all:'0 0 1536 1024',1:'50 585 1450 215',2:'50 388 1450 198',3:'50 155 1450 230'};svg.setAttribute('viewBox',boxes[state.view]);svg.dataset.view=state.view;svg.style.setProperty('--floor-ratio',svg.viewBox.baseVal.width/svg.viewBox.baseVal.height);document.querySelectorAll('[data-floor]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.floor===state.view)));labels.forEach(({room,el})=>el.style.display=state.view==='all'||state.view===String(room.floor)?'':'none');document.querySelector('[data-floor=all]').textContent=matchMedia('(max-width:800px)').matches?'모든 층':'사옥 전체';$('#viewTitle').textContent=state.view==='all'?'방 이름을 누르면 ‘나’ 캐릭터가 걸어가요.':`${state.view}층 · ${['안내와 운영','기술 개발','대표실과 정원'][Number(state.view)-1]}`;if(center)requestAnimationFrame(centerPlayer);requestAnimationFrame(updatePan);draw();}
+function draw(){
+ const pos=floorLayout?floorPosition(floorLayout,state.pos.x):state.pos;
+ $('#avatar').setAttribute('transform',`translate(${pos.x} ${pos.y})`);
+ $('#stop').disabled=!state.moving;$('#stop').textContent='걷기 멈추기';$('#stop').hidden=!state.moving;svg.dataset.moving=String(state.moving);
+}
+function centerPlayer(){
+ if(floorLayout){viewport.scrollLeft=0;updatePan();return;}
+ viewport.scrollLeft=Math.max(0,state.pos.x/1536*svg.clientWidth-viewport.clientWidth/2);updatePan();
+}
+function setView(view,center=true){
+ state.view=String(view);const compact=matchMedia('(max-width:800px)').matches;
+ floorLayout=state.view==='all'?null:createFloorLayout(rooms,state.view,compact);
+ svg.dataset.view=state.view;$('.scene-wrap').classList.toggle('floor-fit',!!floorLayout);
+ floorScene.style.display=floorLayout?'':'none';
+ if(floorLayout){
+  svg.setAttribute('viewBox',`0 0 ${floorLayout.width} ${floorLayout.height}`);
+  paintFloor(floorLayout,floorScene,svgEl,$('#sceneImage').getAttribute('href'),room=>go(`f${room.floor}_${room.x}`,`${room.floor}층 ${room.name}`,room.floor,room),()=>document.querySelector('[data-floor=all]').click());
+ }else svg.setAttribute('viewBox','0 0 1536 1024');
+ document.querySelectorAll('[data-floor]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.floor===state.view)));
+ labels.forEach(({room,el})=>el.style.display=state.view==='all'||state.view===String(room.floor)?'':'none');
+ document.querySelector('[data-floor=all]').textContent=compact?'모든 층':'사옥 전체';
+ $('#viewTitle').textContent=state.view==='all'?'방 이름을 누르면 ‘나’ 캐릭터가 걸어가요.':`${state.view}층 · ${['안내와 운영','기술 개발','대표실과 정원'][Number(state.view)-1]}`;
+ if(center)requestAnimationFrame(centerPlayer);requestAnimationFrame(updatePan);draw();
+}
 function stop(message=true){state.steps=[];state.segment=null;state.moving=false;state.target=null;frame='f_front1';$('#sprite').setAttribute('href',spritePath('f_front1'));draw();if(message)status.textContent='현재 위치에 멈췄어요. 다음 공간을 골라주세요.';}
 function selection(id){state.selected=id;document.querySelectorAll('[data-room]').forEach(b=>{const selected=b.dataset.room===id;b.setAttribute('aria-pressed',String(selected));b.classList.toggle('selected',selected);});}
 function go(target,name,view=null,room=null){const steps=routeFrom(state.pos,state.edge,target);stop(false);$('#info').hidden=true;selection(room?.id||null);state.target={target,name,view,room};state.steps=steps;state.moving=true;if(state.view!=='all'&&(String(nodes[target].floor)!==state.view||state.pos.floor!==nodes[target].floor))setView('all',false);status.textContent=steps.some(step=>step.edge.some(id=>/^s\d/.test(id)))?`${name}(으)로 계단을 따라 이동하고 있어요.`:`${name}(으)로 걸어가고 있어요.`;draw();if(reduce.matches){state.pos={...nodes[target]};state.edge=[target,target];finish();}}
@@ -21,6 +44,15 @@ function animate(t){const dt=last?Math.min((t-last)/1000,.2):0;last=t;clock+=dt;
 window.__scene={snapshot:()=>({pos:{...state.pos},edge:[...state.edge],view:state.view,moving:state.moving,selected:state.selected,target:state.target?.target}),go,stop,nodes,edges,routeFrom};
 
 function updatePan(){
+ if(floorLayout){
+  $('#panControls').hidden=true;
+  document.querySelectorAll('[data-marker]').forEach(el=>el.hidden=true);
+  labels.forEach(({room,el})=>{
+   const cell=floorLayout.cells.find(cell=>cell.room.id===room.id);
+   el.style.visibility=cell?'':'hidden';el.setAttribute('tabindex',cell?'0':'-1');
+   if(cell)el.setAttribute('transform',`translate(${cell.labelX} ${cell.labelY})`);
+  });draw();return;
+ }
  const max=viewport.scrollWidth-viewport.clientWidth,small=matchMedia('(max-width:800px)').matches;
  $('#panControls').hidden=max<1;
  $('#panRange').value=max>0?String(viewport.scrollLeft/max*100):'0';
