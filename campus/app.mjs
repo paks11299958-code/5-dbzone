@@ -1,7 +1,7 @@
 import {floors,nodes,distance} from './office-paths.mjs';
 import {createWalker} from './office-walk.mjs';
 import {setupConsultation} from './consult.mjs';
-const $=s=>document.querySelector(s),walker=createWalker(),reduce=matchMedia('(prefers-reduced-motion:reduce)');
+const $=s=>document.querySelector(s),walker=createWalker('f0_garden'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const scene=$('#viewport'),picture=$('#floorImage'),visitor=$('#visitor'),info=$('#info');
 let visibleFloor=-1,action=null,selected=null,last=0,clock=0,frame='',lastOpener=null;
 const spritePaths={};
