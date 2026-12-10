@@ -39,3 +39,5 @@ body:has(nav [data-floor="1"][aria-pressed="true"]) .company-intro[data-intro-fl
 body:has(nav [data-floor="2"][aria-pressed="true"]) .company-intro[data-intro-floor="2"],
 body:has(nav [data-floor="3"][aria-pressed="true"]) .company-intro[data-intro-floor~="3"],
 body:has(nav [data-floor="0"][aria-pressed="true"]) .company-intro[data-intro-floor~="0"]{display:block}
+/* 컴퓨터 첫 화면에서 회사가 하는 일을 바로 알 수 있게 한 줄 소개(휴대전화는 그림 아래 소개 글로 충분) */
+.brand-line{display:none}@media(min-width:801px) and (min-height:601px){.brand-line{display:block;margin:0 auto 0 4px;padding-left:16px;border-left:1px solid #3d5077;font-size:14px;line-height:1.4;color:#c7d5ed;white-space:nowrap}}
