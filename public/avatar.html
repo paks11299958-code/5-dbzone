@@ -41,10 +41,11 @@
 <body>
   <model-viewer
     id="avatar"
-    src="./via3.glb"
+    src="./seonnyeo.glb"
     camera-controls
-    autoplay
+    disable-zoom
     animation-name="Wave"
+    animation-crossfade-duration="500"
     tone-mapping="neutral"
     shadow-intensity="0.8"
     interaction-prompt="none">
@@ -67,9 +68,28 @@
     };
     const mv = document.querySelector('model-viewer');
     mv.addEventListener('progress', onProgress);
+    // 휴대전화 상담창처럼 낮은 칸이면 상반신을 크게 잡는다
+    function frame() {
+      if (window.innerHeight < 320) {
+        mv.cameraTarget = '0m 1.22m 0m';
+        mv.cameraOrbit = '0deg 86deg 1.75m';
+        mv.fieldOfView = '24deg';
+      } else {
+        mv.cameraTarget = 'auto auto auto';
+        mv.cameraOrbit = '0deg 80deg auto';
+        mv.fieldOfView = 'auto';
+      }
+    }
+    frame();
+    window.addEventListener('resize', frame);
+    // 처음 한 번 손 흔들기 → 이후 숨쉬기 반복(12-17 선녀 아바타)
     mv.addEventListener('load', () => {
-      const duration = mv.duration * 1000;
-      setTimeout(() => { mv.pause(); }, duration);
+      mv.animationName = 'Wave';
+      mv.play({ repetitions: 1 });
+    });
+    mv.addEventListener('finished', () => {
+      mv.animationName = 'Idle';
+      mv.play();
     });
   </script>
 </body>
