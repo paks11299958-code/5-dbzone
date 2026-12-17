@@ -7,7 +7,7 @@
       margin: 0;
       width: 100vw;
       height: 100vh;
-      background: linear-gradient(135deg, #020617 0%, #1e3a8a 100%);
+      background: #f4f7fb; /* 상담창과 같은 색(12-17) — 휴대전화 어두운 화면 기능에서도 함께 어두워진다 */
       overflow: hidden;
       display: flex;
       justify-content: center;
@@ -27,7 +27,7 @@
       top: 50%;
       transform: translate3d(-50%, -50%, 0);
       border-radius: 25px;
-      background-color: rgba(255,255,255,0.15);
+      background-color: rgba(24,59,99,0.12);
     }
     .progress-bar.hide { visibility: hidden; transition: visibility 0.3s; }
     .update-bar {
@@ -47,7 +47,7 @@
     animation-name="Wave"
     animation-crossfade-duration="500"
     tone-mapping="neutral"
-    shadow-intensity="0.8"
+    shadow-intensity="0.4"
     interaction-prompt="none">
     <div class="progress-bar hide" slot="progress-bar">
       <div class="update-bar"></div>
@@ -71,8 +71,8 @@
     // 휴대전화 상담창처럼 낮은 칸이면 상반신을 크게 잡는다
     function frame() {
       if (window.innerHeight < 320) {
-        mv.cameraTarget = '0m 1.22m 0m';
-        mv.cameraOrbit = '0deg 86deg 1.75m';
+        mv.cameraTarget = '0m 1.2m 0m';
+        mv.cameraOrbit = '0deg 86deg 3.05m';
         mv.fieldOfView = '24deg';
       } else {
         mv.cameraTarget = 'auto auto auto';
