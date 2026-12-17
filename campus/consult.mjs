@@ -11,12 +11,10 @@ export function setupConsultation(onOpen) {
   let opener, chat, avatar, timer, previousOverflow;
   const wide = matchMedia('(min-width:801px)');
   function syncAvatar() {
-    if (dialog.open && wide.matches && !avatar) {
+    // 컴퓨터는 왼쪽, 휴대전화는 대화창 위에 작게 표시한다(12-17 사장 지시).
+    if (dialog.open && !avatar) {
       avatar = createFrame(AVATAR_URL, '디비존 상담 안내 캐릭터');
       avatarHost.append(avatar);
-    } else if (!wide.matches && avatar) {
-      avatar.remove();
-      avatar = null;
     }
   }
   wide.addEventListener('change', syncAvatar);
