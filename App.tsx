@@ -13,7 +13,7 @@ const AiButton: React.FC<{ onOpenAi: () => void; small?: boolean }> = ({ onOpenA
   <button type="button" onClick={onOpenAi} className={`btn ai${small ? ' small' : ''}`}><ChatIcon />AI 상담</button>
 );
 
-const Logo: React.FC = () => <a className="logo" href="#"><span className="tile">DB</span>ZONE</a>;
+const Logo: React.FC = () => <a className="logo" href="#" aria-label="디비존"><img src="/brand/dbzone-logo.png" alt="DBZONE 디비존" width="163" height="40" /></a>;
 const links = [['/', '사옥 둘러보기'], ['#services', '주요 서비스'], ['#technology', '기술 역량'], ['#case-studies', '성공 사례']];
 
 const Nav: React.FC<{ onOpenAi: () => void }> = ({ onOpenAi }) => (
