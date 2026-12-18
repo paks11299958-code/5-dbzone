@@ -241,3 +241,17 @@ body[data-sky=night] .sky-house{opacity:.1}
  .scene:not(.exterior){width:min(100%,calc(100svh - 24px))}
  .company-intro h2 br{display:inline}
 }
+
+/* 6판: 휴대전화 세로에서 사옥이 화면 절반 이상 — 그림을 크게, 옆으로 밀어 보기 */
+.scene-pan{display:contents}
+@media(max-width:800px) and (orientation:portrait){
+ .scene-pan{display:block;order:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+ .scene-pan::-webkit-scrollbar{display:none}
+ .scene.exterior,.scene.exterior[data-moving=true]{width:max(100%,calc(min(54svh,520px) * 1.5));max-width:none;margin:0}
+ .scene:not(.exterior){margin-inline:auto}
+ .scene.exterior .destination[data-floor-target="1"]{left:62%}
+}
+/* 해질녘: 건물 안은 노을빛에서 빼고 하늘·정원만 물들인다 */
+.sky-tint{-webkit-mask-image:linear-gradient(90deg,#000 8.5%,transparent 11.5%,transparent 84.5%,#000 87.5%),linear-gradient(180deg,#000 13%,transparent 17%,transparent 74%,#000 79%);mask-image:linear-gradient(90deg,#000 8.5%,transparent 11.5%,transparent 84.5%,#000 87.5%),linear-gradient(180deg,#000 13%,transparent 17%,transparent 74%,#000 79%);mask-composite:add}
+body[data-sky=dusk] .sky-tint{opacity:.5}
+body[data-sky=dusk] .sky-glow{opacity:.6}

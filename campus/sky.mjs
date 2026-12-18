@@ -18,3 +18,9 @@ function phase(){
 }
 function apply(){document.body.dataset.sky=phase();}
 apply();setInterval(apply,60000);
+
+// 휴대전화 세로: 사옥 전체 그림을 화면 절반 이상으로 키우고 옆으로 밀어 볼 수 있게 — 처음엔 건물 가운데를 보여 준다.
+const pan=document.getElementById('scenePan');
+function centerPan(){if(pan&&pan.scrollWidth>pan.clientWidth)pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)*0.47;}
+new MutationObserver(()=>requestAnimationFrame(centerPan)).observe(scene,{attributes:true,attributeFilter:['class']});
+addEventListener('load',centerPan);addEventListener('resize',centerPan);requestAnimationFrame(centerPan);
