@@ -26,7 +26,7 @@ function renderFloor(floor){
  const active=document.activeElement;
  const restoreFocus=$('#destinations').contains(active)||(floor===0&&(active===$('#stairs')||$('#stairsMenu').contains(active)));
  visibleFloor=floor;const data=floors[floor];scene.classList.toggle('exterior',floor===0);
- picture.src=floor===0?'/campus/scene.png':`/campus/office-${floor}f.png`;
+ picture.src=floor===0?'/campus/scene.png':`/campus/office-${floor}f.png?v=20261218`;
  picture.alt=floor===0?'디비존 사옥과 앞마당 정원':`디비존 ${floor}층 ${data.title}`;
  scene.setAttribute('aria-label',picture.alt);$('#imageError').hidden=true;
  $('#floorNumber').textContent=floor===0?'전체':floor+'층';$('#floorName').textContent=data.title;
@@ -114,7 +114,7 @@ function animate(time){const dt=last?Math.min((time-last)/1000,.2):0;last=time;c
 reduce.addEventListener('change',()=>{if(reduce.matches&&action){const result=walker.travel(action.target,{instant:true});draw();if(result.arrived)arrive(result.arrived);}});
 window.addEventListener('resize',draw);document.addEventListener('visibilitychange',()=>last=0);
 picture.addEventListener('error',()=>$('#imageError').hidden=false);picture.addEventListener('load',()=>$('#imageError').hidden=true);
-$('#retryImage').onclick=()=>{picture.src=(visibleFloor===0?'/campus/scene.png':`/campus/office-${visibleFloor}f.png`)+`?retry=${Date.now()}`;};
+$('#retryImage').onclick=()=>{picture.src=(visibleFloor===0?'/campus/scene.png':`/campus/office-${visibleFloor}f.png`)+`?v=20261218&retry=${Date.now()}`;};
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('#consultDialog').open){if(!$('#stairsMenu').hidden)closeStairs();else closeInfo();}});
 setupConsultation(()=>stop(false));draw();requestAnimationFrame(animate);
 window.__office={snapshot:()=>({...walker.snapshot(),visibleFloor,selected,action:action?{target:action.target,name:action.name}:null})};

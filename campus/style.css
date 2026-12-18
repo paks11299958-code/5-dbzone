@@ -38,6 +38,206 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;ma
 body:has(nav [data-floor="1"][aria-pressed="true"]) .company-intro[data-intro-floor="1"],
 body:has(nav [data-floor="2"][aria-pressed="true"]) .company-intro[data-intro-floor="2"],
 body:has(nav [data-floor="3"][aria-pressed="true"]) .company-intro[data-intro-floor~="3"],
-body:has(nav [data-floor="0"][aria-pressed="true"]) .company-intro[data-intro-floor~="0"]{display:block}
+body:has(nav [data-floor="0"][aria-pressed="true"]) .company-intro[data-intro-floor~="0"]{display:flex}
 /* 컴퓨터 첫 화면에서 회사가 하는 일을 바로 알 수 있게 한 줄 소개(휴대전화는 그림 아래 소개 글로 충분) */
 .brand-line{display:none}@media(min-width:801px) and (min-height:601px){.brand-line{display:block;margin:0 auto 0 4px;padding-left:16px;border-left:1px solid #3d5077;font-size:14px;line-height:1.4;color:#c7d5ed;white-space:nowrap}}
+
+/* 2026-12-18 밝은 바탕 재설계: 그림 속 하늘에서 이어지는 연하늘→따뜻한 흰색, 짙은 남색 면 제거 */
+body{background:linear-gradient(180deg,#e6effa 0,#f1f5fb 360px,#f8f6f1 100%) fixed;color:#13284d}
+header a{color:#3d4f6e}
+header a:hover{color:#2458ab}
+nav button{background:#fff;color:#22385e;border:1px solid #cfdbec;box-shadow:0 1px 2px #1d3a6a0f}
+nav button[aria-pressed=true]{background:#2458ab;color:#fff;border-color:#2458ab;box-shadow:0 4px 12px #2458ab33}
+nav button.pending{outline-color:#2458ab}
+.floor-heading h1{color:#13284d}
+.floor-heading b{background:#e2ebf8;color:#1f4f9c}
+.floor-heading button{background:#2458ab;border-color:#2458ab;color:#fff;font-weight:650;box-shadow:0 4px 12px #2458ab2e}
+#stop{background:#fff;border-color:#b9c9e0;color:#1f4f9c}
+#travelText{color:#3d4f6e}
+.scene>img{border-radius:18px}
+.scene:not(.exterior)>img{border-radius:0;filter:drop-shadow(0 14px 22px #1d3a6a26)}
+.scene.exterior>img{box-shadow:0 14px 36px #1d3a6a24}
+button:focus-visible,a:focus-visible{outline-color:#2458ab}
+.company-intro{background:#fff;border:1px solid #dbe5f2;border-radius:18px;padding:22px 22px 20px;color:#3d4f6e;box-shadow:0 6px 24px #1d3a6a12}
+.intro-top>span{color:#1f4f9c}
+.intro-top a{color:#3d4f6e}
+.company-intro h2{color:#13284d}
+.company-intro p{color:#4a5b78}
+.company-intro li{background:#eef4fc;border-color:#d7e3f4;color:#22406e}
+.brand-line{color:#4a5b78;border-left-color:#cfdbec}
+main{display:flex;flex-direction:column}
+nav button,.floor-heading h1{word-break:keep-all}
+nav{order:-3;align-self:stretch;width:auto;max-width:none;margin:0 0 12px}.floor-heading{order:-2}#travelBar{order:-1}
+
+@media(max-width:800px){
+ body{background:linear-gradient(180deg,#e6effa 0,#eef3fa 300px,#f8f6f1 100%) fixed}
+ header{padding:14px 16px 10px}
+ header .brand img{height:28px}
+ header>a:last-child{font-size:12px;color:#3d4f6e}
+ main{margin-bottom:12px}
+ .scene{order:1}
+ .scene>img,.scene.exterior>img{border-radius:0;box-shadow:none}
+ nav{order:2;margin:14px 16px 0;padding:4px;gap:4px;background:#dfe8f5;border-radius:14px}
+ nav button{min-height:44px;font-size:14px;border:0;box-shadow:none;background:transparent;color:#2c4470;border-radius:10px}
+ nav button[aria-pressed=true]{background:#2458ab;color:#fff;box-shadow:0 3px 10px #2458ab40}
+ .floor-heading{order:3;padding:14px 16px 0}
+ .floor-heading h1{font-size:16px}
+ .floor-heading button{font-size:14px;padding:9px 16px;min-height:44px}
+ #travelBar{order:4;padding:10px 16px 0}
+ .company-intro{order:5;margin:16px 16px 0;padding:18px 18px 16px}
+ #status,#info{order:6}
+}
+@media(min-width:520px) and (max-height:600px) and (orientation:landscape){
+ main{display:contents}
+ nav{background:none;margin:0;padding:4px 12px;align-self:start}
+ nav button{border:1px solid #cfdbec;background:#fff}
+ .scene>img{border-radius:12px}
+}
+
+/* 2판: 선택 층은 보조(연파랑), 안내 상담만 진한 파랑 / 컴퓨터 끝선 맞춤 / 휴대전화 이름표 축소 */
+nav button[aria-pressed=true]{background:#e6eefb;color:#1f4f9c;border-color:#2458ab;box-shadow:inset 0 0 0 1px #2458ab;font-weight:700}
+@media(min-width:801px){
+ header{max-width:868px}
+ nav{padding:0}
+ nav button{border-color:#b9cbe6}
+ .floor-heading{padding:8px 0 14px}
+ .company-intro{margin:20px 0 0}
+}
+@media(max-width:800px){
+ nav button[aria-pressed=true]{background:#fff;color:#1f4f9c;box-shadow:0 2px 8px #1d3a6a1f,inset 0 0 0 1.5px #2458ab}
+ .scene.exterior .destination{font-size:11.5px;min-height:26px;padding:3px 7px;border-radius:6px;font-weight:600}
+ .scene.exterior .destination[data-floor-target="3"]{top:calc(var(--y) + 2%)}
+ header{padding:16px 16px 12px}
+ nav{margin-top:18px}
+ .floor-heading{padding-top:18px}
+ .company-intro{margin-top:20px;padding:22px 20px 20px}
+ .company-intro h2{font-size:22px;margin:10px 0 12px}
+ .company-intro p{font-size:14.5px}
+ .company-intro ul{margin-top:18px}
+ .company-intro li{font-size:12.5px;padding:7px 10px}
+}
+
+/* 3판(사장 제안): 흰 바탕, 층 단추를 그림 안 귀퉁이로, 그림 크게, 글 가운데 정렬 */
+body,body{background:#fff}
+main{max-width:1120px}
+header{max-width:1168px}
+.scene{width:min(100%,calc(100svh - 150px))}
+.scene.exterior{width:min(100%,calc(150svh - 225px))}
+.scene[data-moving=true]{width:min(100%,calc(100svh - 200px))}
+.scene.exterior[data-moving=true]{width:min(100%,calc(150svh - 300px))}
+.scene{order:1}
+.scene.exterior>img{box-shadow:none}
+.scene:not(.exterior)>img{filter:drop-shadow(0 12px 18px #1d3a6a1f)}
+/* 그림 안 층 단추: 사옥 전체 화면에서는 그림 속 이름표가 층 단추 역할을 하므로 숨기고, 층 안에서는 빈 귀퉁이에 */
+.scene>nav{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;gap:6px;margin:0;padding:12px;max-width:none;background:none;border-radius:0;pointer-events:none}
+.scene>nav button{pointer-events:auto;flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid #cfdbec;background:#fffffff2;color:#22385e;font-size:14px;font-weight:600;box-shadow:0 3px 10px #1d3a6a1f}
+.scene>nav button[data-floor="0"]{margin-right:auto}
+.scene>nav button[data-floor="0"]:before{content:'← '}
+.scene>nav button[aria-pressed=true]{background:#2458ab;color:#fff;border-color:#2458ab;box-shadow:0 3px 10px #2458ab40}
+.scene.exterior>nav{display:none}
+.floor-heading{order:2;justify-content:center;gap:14px;padding:22px 16px 0}
+#travelBar{order:3;justify-content:center;padding:12px 16px 0}
+#travelText{text-align:center}
+.company-intro{order:4;margin:28px auto 0;max-width:640px;width:calc(100% - 32px);padding:28px 0 8px;background:none;border:0;border-top:1px solid #e3eaf4;border-radius:0;box-shadow:none;text-align:center}
+.intro-top{flex-direction:column;gap:2px}
+.company-intro ul{justify-content:center}
+@media(max-width:800px){
+ header{padding:12px 16px 8px}
+ .scene>nav{padding:8px}
+ .scene>nav button{min-height:36px;padding:5px 11px;font-size:13px}
+ .scene>nav{gap:4px}
+ .floor-heading{padding:18px 16px 0}
+ .company-intro{margin-top:22px;padding:22px 0 6px}
+ .company-intro h2{font-size:21px}
+}
+@media(min-width:520px) and (max-height:600px) and (orientation:landscape){
+ body{grid-template-rows:58px 88px minmax(0,1fr) auto}
+ .floor-heading{grid-row:2;justify-content:flex-start}
+ #travelBar{grid-row:3}
+ .company-intro{grid-row:4;text-align:left;max-width:none}
+ .scene>nav{padding:8px}
+ .scene>nav button{min-height:34px;font-size:12px;padding:4px 10px}
+}
+
+/* 한국 시간 조명: 사옥 전체(앞마당) 그림에만 */
+.sky{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.scene:not(.exterior) .sky{display:none}
+.sky i{position:absolute;display:block}
+.sky-tint,.sky-shade,.sky-glow{inset:0;opacity:0;transition:opacity 2s}
+.sky-tint{background:linear-gradient(180deg,#ff9a5a55 0,#ffb07a22 45%,#7a4a8a22 100%);mix-blend-mode:soft-light}
+.sky-shade{background:linear-gradient(180deg,#0b1640 0,#142256 55%,#0d1a44 100%);mix-blend-mode:multiply;
+ -webkit-mask-image:radial-gradient(ellipse 41% 37% at 47% 45%,transparent 62%,#000 100%);mask-image:radial-gradient(ellipse 41% 37% at 47% 45%,transparent 62%,#000 100%)}
+.sky-glow{background:radial-gradient(ellipse 46% 40% at 47% 46%,#ffcf8a33,transparent 70%);mix-blend-mode:screen}
+.light{width:7%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;opacity:0;transition:opacity 2s;mix-blend-mode:screen;
+ background:radial-gradient(circle,#fff6d6 0,#ffd27a 14%,#ffb34a66 34%,transparent 66%)}
+.light.lamp:after{content:'';position:absolute;left:50%;top:118%;width:230%;height:70%;transform:translateX(-50%);border-radius:50%;
+ background:radial-gradient(ellipse,#ffcf7a66 0,#ffb34a2e 45%,transparent 72%)}
+.light.small{width:3.4%}
+body[data-sky=dusk] .sky-tint{opacity:1}
+body[data-sky=dusk] .sky-shade{opacity:.28}
+body[data-sky=dusk] .light{opacity:.55}
+body[data-sky=night] .sky-shade{opacity:.62}
+body[data-sky=night] .sky-glow{opacity:1}
+body[data-sky=night] .light{opacity:1;animation:flick 5s ease-in-out infinite}
+@keyframes flick{50%{filter:brightness(1.12)}}
+@media(prefers-reduced-motion:reduce){.light{animation:none!important}}
+/* 조명 2판: 건물 안(불 켜진 사무실)은 네모로 비우고 하늘·정원만 어둡게 */
+.sky-shade{background:linear-gradient(180deg,#071034 0,#0e1a4a 50%,#0a1438 100%);
+ -webkit-mask-image:linear-gradient(90deg,#000 8.5%,transparent 11.5%,transparent 84.5%,#000 87.5%),linear-gradient(180deg,#000 13%,transparent 17%,transparent 74%,#000 79%);
+ -webkit-mask-composite:source-over;
+ mask-image:linear-gradient(90deg,#000 8.5%,transparent 11.5%,transparent 84.5%,#000 87.5%),linear-gradient(180deg,#000 13%,transparent 17%,transparent 74%,#000 79%);
+ mask-composite:add}
+.sky-house{position:absolute;left:9%;right:13.5%;top:14%;bottom:22%;opacity:0;transition:opacity 2s;background:#0e1a4a;mix-blend-mode:multiply}
+.sky-tint{background:linear-gradient(180deg,#e07a5a 0,#f0a070 30%,#d9a0a0 60%,#9a7ab0 100%);mix-blend-mode:multiply}
+body[data-sky=dusk] .sky-tint{opacity:.42}
+body[data-sky=dusk] .sky-shade{opacity:.3}
+body[data-sky=night] .sky-shade{opacity:.8}
+body[data-sky=night] .sky-house{opacity:.22}
+.light{width:9%}
+.light.small{width:4%}
+body[data-sky=night] .sky-house{opacity:.1}
+.sky-glow{background:radial-gradient(ellipse 40% 34% at 48% 45%,#ffc8783d,transparent 72%)}
+.light.lamp:after{top:105%;width:300%;height:90%;background:radial-gradient(ellipse,#ffcf7a80 0,#ffb34a3a 45%,transparent 72%)}
+/* 휴대전화 사옥 전체: 그림을 화면보다 넓게 키우고 양옆 나무만 잘라 건물을 크게(이름표·걷기 좌표는 그림과 같은 상자라 그대로 맞음) */
+@media(max-width:800px){
+ main{overflow-x:clip}
+ .scene.exterior,.scene.exterior[data-moving=true]{width:132vw;max-width:none;margin-left:-16vw;margin-right:-16vw}
+ .scene.exterior .destination{font-size:12.5px;min-height:28px;padding:3px 9px}
+}
+@media(max-width:800px) and (orientation:portrait){.scene.exterior{align-self:center}}
+/* 4판: 휴대전화 그림 자르기 취소(건물 끝 층 표시·계단 보존), 이름표에 들어가기 표시, 컴퓨터 그림 높이 여유 */
+@media(max-width:800px){.scene.exterior,.scene.exterior[data-moving=true]{width:100%;margin-left:0;margin-right:0}}
+.scene.exterior .destination{padding-right:22px;border-color:#9fb6d8}
+.scene.exterior .destination:before{content:'›';position:absolute;right:8px;top:50%;transform:translateY(-54%);font-size:1.25em;line-height:1;color:#2458ab;font-weight:700}
+@media(max-width:800px){.scene.exterior .destination{padding-right:19px}.scene.exterior .destination:before{right:7px}}
+@media(min-width:801px){.scene.exterior{width:min(100%,calc(150svh - 330px))}.scene:not(.exterior){width:min(100%,calc(100svh - 220px))}}
+@media(min-width:801px){header{max-width:min(1168px,calc(150svh - 282px));padding-inline:24px}}
+/* 5판: 이름표는 층 사이 바닥선으로, 소개 순서(머리말→제목→본문→칩→회사 소개 보기), 위치 표시·칩은 단추처럼 안 보이게 */
+@media(max-width:800px){
+ .scene.exterior .destination[data-floor-target="3"]{top:37%}
+ .scene.exterior .destination[data-floor-target="2"]{top:57%}
+ .scene.exterior .destination[data-floor-target="1"]{top:75%;left:74%}
+ .scene.exterior .destination{background:#fffffff0}
+}
+.floor-heading b{background:none;padding:0;color:#1f4f9c}
+.floor-heading b:after{content:'·';margin-left:8px;color:#9aaac2;font-weight:400}
+.company-intro{display:flex;flex-direction:column;align-items:center}
+.intro-top{display:contents}
+.intro-top>span{order:0;font-size:13px}
+.company-intro h2{order:1}
+.company-intro p{order:2}
+.company-intro ul{order:3;gap:4px 14px}
+.company-intro li{background:none;border:0;padding:0;color:#5b6b86;font-size:13px}
+.company-intro li:before{content:'#';color:#9aaac2;margin-right:2px}
+.intro-top a{order:4;margin-top:22px;padding:10px 20px;min-height:44px;border:1px solid #c9d7ec;border-radius:999px;color:#1f4f9c;font-size:14px;font-weight:600;background:#fff}
+.intro-top a:hover{text-decoration:none;background:#f3f7fd}
+.company-intro li:before{content:none}
+@media(min-width:520px) and (max-height:600px) and (orientation:landscape){
+ .scene,.scene[data-moving=true],.scene.exterior,.scene.exterior[data-moving=true]{grid-row:1/4}
+ .company-intro{grid-column:1/-1;grid-row:4;margin:16px 24px 24px;align-items:center;text-align:center}
+}
+@media(min-width:520px) and (max-height:600px) and (orientation:landscape){
+ .scene.exterior,.scene.exterior[data-moving=true]{width:min(100%,calc(150svh - 36px))}
+ .scene:not(.exterior){width:min(100%,calc(100svh - 24px))}
+ .company-intro h2 br{display:inline}
+}
